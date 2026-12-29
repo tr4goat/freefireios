@@ -7,17 +7,14 @@ on:
 
 jobs:
   build-ios:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang make git perl xz-utils unzip curl libtinfo6
-          TINFO6=$(find /lib /usr/lib -name "libtinfo.so.6" 2>/dev/null | head -n1)
-          if [ -n "$TINFO6" ]; then sudo ln -sf "$TINFO6" "$(dirname "$TINFO6")/libtinfo.so.5"; fi
-          sudo ldconfig
+          sudo apt-get install -y clang make git perl xz-utils unzip curl libtinfo5
 
       - name: Setup Theos, Toolchain & iOS SDK
         run: |
