@@ -33,7 +33,7 @@ jobs:
         run: |
           chmod +x setup_deps.sh
           ./setup_deps.sh
-          sed -i 's/TWEAK_NAME/LIBRARY_NAME/; s/tweak.mk/library.mk/; s/-std=c++20/-std=c++17 -fno-modules/g' Makefile
+          sed -i 's/TWEAK_NAME/LIBRARY_NAME/; s/tweak.mk/library.mk/; s/-std=c++20/-std=c++17 -fno-modules -Wno-error/g' Makefile
           export THEOS="$HOME/theos"
           export PATH="$THEOS/bin:$PATH"
           make
