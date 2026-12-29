@@ -1,0 +1,23 @@
+name: Build FreeFireMenu iOS Dylib
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build FreeFireMenu.dylib
+        run: |
+          chmod +x setup_deps.sh build_dylib.sh
+          ./build_dylib.sh
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeFireMenu-ios-arm64
+          path: build/FreeFireMenu.dylib
