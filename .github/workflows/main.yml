@@ -1,0 +1,47 @@
+name: Build FreeFireMenu iOS Dylib
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang make git perl xz-utils unzip curl
+
+      - name: Setup Theos, Toolchain & iOS SDK
+        run: |
+          export THEOS="$HOME/theos"
+          git clone --depth 1 --recursive https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/toolchain" "$THEOS/sdks"
+          curl -sSL "https://kabiroberai.com/toolchain/download.php?toolchain=ios-linux" -o toolchain.tar.gz
+          tar xzf toolchain.tar.gz -C "$THEOS/toolchain"
+          rm toolchain.tar.gz
+          curl -sSL "https://github.com/theos/sdks/archive/master.zip" -o sdks.zip
+          unzip -q sdks.zip -d /tmp/sdks
+          mv /tmp/sdks/sdks-master/*.sdk "$THEOS/sdks/"
+          rm -rf sdks.zip /tmp/sdks
+
+      - name: Build FreeFireMenu.dylib
+        run: |
+          chmod +x setup_deps.sh
+          ./setup_deps.sh
+          sed -i 's/TWEAK_NAME/LIBRARY_NAME/; s/tweak.mk/library.mk/; s/-std=c++20/-std=c++17 -fno-modules/g' Makefile
+          export THEOS="$HOME/theos"
+          export PATH="$THEOS/bin:$PATH"
+          make
+          mkdir -p build
+          find .theos/obj -name "FreeFireMenu.dylib" -exec cp {} build/FreeFireMenu.dylib \;
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeFireMenu-ios-arm64
+          path: build/FreeFireMenu.dylib
