@@ -1,0 +1,9 @@
+Package: com.rebase.freefiremenu
+Name: FreeFireMenu
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: ImGui Metal overlay menu, ESP, and Aimbot for Free Fire iOS 1.135.1
+Maintainer: REBASE
+Author: REBASE
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
