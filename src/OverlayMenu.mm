@@ -276,7 +276,7 @@
     if (ImGui::Begin("Free Fire iOS 1.135.1", &ff::g_Settings.menuOpen, ImGuiWindowFlags_NoCollapse)) {
         ImVec2 pos = ImGui::GetWindowPos();
         ImVec2 sz = ImGui::GetWindowSize();
-        self.menuRect = CGRectMake(pos.x, pos.y, sz.width, sz.height);
+        self.menuRect = CGRectMake(pos.x, pos.y, sz.x, sz.y);
 
         if (ImGui::BeginTabBar("MainTabs")) {
             if (ImGui::BeginTabItem("ESP")) {
